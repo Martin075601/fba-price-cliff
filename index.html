@@ -1,32 +1,24 @@
-<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>FBA Price Cliff Calculator</title>
-<style>:root{--bg:#F4F0E6;--ink:#141718;--red:#E03A22;--teal:#0F766E;--mut:#6A6A62;--line:#D8D3C6}*{box-sizing:border-box;margin:0}[hidden]{display:none!important}
-body{background:var(--bg);color:var(--ink);font:17px/1.55 "Helvetica Neue","PingFang SC","Hiragino Sans GB",sans-serif;padding:clamp(20px,4vw,56px)}main{max-width:1120px;margin:auto}
-.k{color:var(--teal);font-weight:600;font-size:15px}h1{font-size:clamp(34px,5.4vw,64px);line-height:1.08;letter-spacing:-.02em;margin:.15em 0 .6em}
-.g{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,4vw,56px)}@media(max-width:820px){.g{grid-template-columns:1fr}}
-label{display:block;font-weight:600;font-size:15px;margin:0 0 20px}select,input[type=number]{display:block;width:100%;margin-top:6px;font-size:20px;font-weight:500;line-height:1.3;font-family:inherit;padding:12px 14px;border:1.5px solid var(--ink);background:#fff;border-radius:0;color:inherit}
-select:focus-visible,input:focus-visible{outline:3px solid var(--teal);outline-offset:2px}.ck{display:flex;gap:10px;font-weight:400;font-size:15px}.ck input{width:20px;height:20px;flex:none;accent-color:var(--red)}
-.v{background:var(--ink);color:#fff;padding:26px 28px}.v b{display:block;font-size:clamp(28px,3.4vw,42px);line-height:1.15;letter-spacing:-.01em;margin-bottom:8px}.v.bad{background:var(--red)}.v p{font-size:18px}
-.n{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);border-top:0;background:#fff}.n div{padding:18px 28px}.n div+div{border-left:1.5px solid var(--ink)}.n span{display:block;font-size:14px;color:var(--mut)}.n strong{font-size:38px;letter-spacing:-.02em;font-variant-numeric:tabular-nums}
-.n small{font-size:16px;color:var(--mut);white-space:nowrap;display:inline-block}figure{margin-top:26px}figcaption{font-weight:600;font-size:15px;margin-bottom:6px}svg{width:100%;display:block}.s{font-size:14px;color:var(--mut);margin-top:10px}footer{margin-top:36px;padding-top:16px;border-top:1px solid var(--line);font-size:14px;color:var(--mut)}</style>
-<main><div class="k">Rates from January 15, 2027 · US standard-size</div><h1>Go up, or come back down?</h1><div class="g"><form onsubmit="return false">
-<label>Size and weight<select id="r"></select></label><label id="lbw" hidden>Pounds above 3 lb<input id="lb" type="number" min="0" max="17" step="0.25" value="0"></label>
-<label>Your price (USD)<input id="p" type="number" min="1" max="500" step="0.01" value="10.99" inputmode="decimal"></label>
-<label>Referral fee<select id="f"><option value="15">15%</option><option value="8">8%</option><option value="10">10%</option><option value="12">12%</option><option value="17">17%</option></select></label>
-<label class="ck"><input id="x" type="checkbox"><span>In a category losing the low-price rate: Computers, Automotive, Compact Appliances, Music & AV, Media</span></label></form>
-<section aria-live="polite"><div class="v" id="v"></div><div class="n"><div><span>You keep now</span><strong id="a"></strong></div><div><span id="bt">Better price</span><strong id="b"></strong> <small id="bp"></small></div></div><p class="s">After referral and fulfillment (with 3.5% surcharge), before product cost and ads</p>
-<figure><figcaption>Price vs. what you keep</figcaption><svg id="c" viewBox="0 0 640 260" role="img" aria-label="Price vs. what you keep"></svg></figure></section></div><footer><p>Covers non-apparel, non-dangerous standard-size items at off-peak rates, each line rounded to the cent. Excludes conversion changes, product cost, ads, storage and returns. The fee page does not say how coupons affect the price band, so check a real order. Seller Central is the final word.</p><p>Rates: Amazon 2027 US FBA rate card, cross-checked in two republished copies (PPC Land, GridWinner)</p></footer></main>
-<script>const R=[{"t": "S", "w": "2 oz or less", "b": 0, "f": [264, 375, 431]}, {"t": "S", "w": "2–4 oz", "b": 0, "f": [272, 378, 434]}, {"t": "S", "w": "4–6 oz", "b": 0, "f": [280, 392, 447]}, {"t": "S", "w": "6–8 oz", "b": 0, "f": [283, 397, 453]}, {"t": "S", "w": "8–10 oz", "b": 0, "f": [287, 406, 462]}, {"t": "S", "w": "10–12 oz", "b": 0, "f": [292, 416, 473]}, {"t": "S", "w": "12–14 oz", "b": 0, "f": [296, 430, 485]}, {"t": "S", "w": "14–16 oz", "b": 0, "f": [299, 432, 488]}, {"t": "L", "w": "4 oz or less", "b": 0, "f": [291, 379, 435]}, {"t": "L", "w": "4–8 oz", "b": 0, "f": [313, 401, 457]}, {"t": "L", "w": "8–12 oz", "b": 0, "f": [338, 426, 483]}, {"t": "L", "w": "12–16 oz", "b": 0, "f": [378, 467, 523]}, {"t": "L", "w": "1–1.25 lb", "b": 0, "f": [422, 519, 575]}, {"t": "L", "w": "1.25–1.5 lb", "b": 0, "f": [460, 557, 614]}, {"t": "L", "w": "1.5–1.75 lb", "b": 0, "f": [475, 572, 629]}, {"t": "L", "w": "1.75–2 lb", "b": 0, "f": [500, 598, 654]}, {"t": "L", "w": "2–2.25 lb", "b": 0, "f": [510, 608, 664]}, {"t": "L", "w": "2.25–2.5 lb", "b": 0, "f": [528, 626, 683]}, {"t": "L", "w": "2.5–2.75 lb", "b": 0, "f": [544, 642, 699]}, {"t": "L", "w": "2.75–3 lb", "b": 0, "f": [585, 685, 741]}, {"t": "L", "w": "3–20 lb", "b": 1, "f": [615, 716, 773]}],T={"S": "Small standard", "L": "Large standard", "up": "Go up", "down": "Come down to", "ok": "You are clear of the cliff", "okd": "No cheaper price band nearby pays you more. Price on margin and conversion as usual.", "dn": "You are in the dead zone. Drop to {b} and keep {d} more per unit. To go up, go to {c} or higher."},$=i=>document.getElementById(i),m=c=>'$'+(c/100).toFixed(2);
-for(const k of['S','L']){const g=document.createElement('optgroup');g.label=T[k];R.forEach((r,i)=>{if(r.t===k){const o=new Option(r.w,i);g.append(o)}});$('r').append(g)}$('r').value=1;
-// integer cents; rounding half up
-const rd=(n,d)=>Math.floor((2*n+d)/(2*d));
-function net(r,c,f,x,lb){const e=r.b?Math.ceil(lb*4-1e-9)*8:0;const base=(c<1000&&!x?r.f[0]:c<=5000?r.f[1]:r.f[2])+e;return c-rd(c*f,100)-rd(base*1035,1000)}
-function best(r,c,f,x,lb){const now=net(r,c,f,x,lb);for(const[top,lo]of[[1000,999],[5001,5000]]){if(c>=top&&!(top===1000&&x)){const n=net(r,lo,f,x,lb);if(n>now){let q=c;for(let k=c;k<top+400;k++)if(net(r,k,f,x,lb)<n)q=k;return{b:lo,n,c:q+1,top}}}}return null}
-window.FBA={R,net,best};
-function go(){const r=R[$('r').value],c=Math.round(parseFloat($('p').value)*100),f=+$('f').value,x=$('x').checked,lb=Math.min(17,Math.max(0,+$('lb').value||0));$('lbw').hidden=!r.b;if(!(c>0))return;
-const n=net(r,c,f,x,lb),z=best(r,c,f,x,lb),v=$('v');v.className='v'+(z?' bad':'');v.innerHTML=z?'<b>'+T.down+' '+m(z.b)+'</b><p>'+T.dn.replace('{b}',m(z.b)).replace('{d}',m(z.n-n)).replace('{c}',m(z.c))+'</p>':'<b>'+T.ok+'</b><p>'+T.okd+'</p>';
-$('a').textContent=m(n);$('b').textContent=z?m(z.n):'—';$('bp').textContent=z?'@ '+m(z.b):'';
-const mid=c>3000?5000:1000,lo=mid-150,hi=mid+250,P=[];for(let k=lo;k<=hi;k++)P.push([k,net(r,k,f,x,lb)]);const ys=P.map(p=>p[1]),a=Math.min(...ys)-15,b=Math.max(...ys)+15,X=k=>30+(k-lo)/(hi-lo)*570,Y=k=>220-(k-a)/(b-a)*195,brk=mid===1000?1000:5001;
-const d=(q)=>q.map((p,i)=>(i?'L':'M')+X(p[0]).toFixed(1)+' '+Y(p[1]).toFixed(1)).join('');let h='<path d="M30 220H600" stroke="#141718"/>';const w=best(r,brk,f,x,lb);if(w)h+='<rect x="'+X(brk)+'" y="15" width="'+(X(w.c)-X(brk))+'" height="205" fill="#E03A22" opacity=".13"/>';
-h+='<path d="'+d(P.filter(p=>p[0]<brk))+'" fill="none" stroke="#141718" stroke-width="4"/><path d="'+d(P.filter(p=>p[0]>=brk))+'" fill="none" stroke="#E03A22" stroke-width="4"/>';for(let k=lo+50;k<=hi;k+=50)h+='<text x="'+X(k)+'" y="243" font-size="14" text-anchor="middle" fill="#6A6A62">'+m(k)+'</text>';
-if(c>=lo&&c<=hi)h+='<circle cx="'+X(c)+'" cy="'+Y(n)+'" r="8" fill="#0F766E" stroke="#fff" stroke-width="3"/>';$('c').innerHTML=h}
-document.querySelector('form').addEventListener('input',go);go()</script></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FBA price cliff calculator - moved</title>
+<link rel="canonical" href="https://martin075601.github.io/amazon-seller-tools/fba-price-cliff/">
+<meta http-equiv="refresh" content="0; url=https://martin075601.github.io/amazon-seller-tools/fba-price-cliff/">
+<meta name="robots" content="noindex">
+<script>window.location.replace("https://martin075601.github.io/amazon-seller-tools/fba-price-cliff/" + window.location.search + window.location.hash);</script>
+<style>
+body{margin:0;background:#F5F2EB;color:#18181B;font-family:-apple-system,BlinkMacSystemFont,"PingFang SC","Microsoft YaHei",system-ui,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+main{background:#fff;border:1px solid #E5E0D5;border-radius:14px;padding:28px 32px;max-width:520px;text-align:center}
+a{color:#C83E2B;font-weight:600;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1 style="font-size:20px;margin:0 0 12px">This page has moved</h1>
+<p>If you are not redirected automatically, click here to open the new address.</p>
+<p><a href="https://martin075601.github.io/amazon-seller-tools/fba-price-cliff/">https://martin075601.github.io/amazon-seller-tools/fba-price-cliff/</a></p>
+</main>
+</body>
+</html>
